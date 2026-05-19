@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUTRI-A</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#e8f1ff;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial;
+}
+
+.phone{
+width:390px;
+height:844px;
+background:white;
+border-radius:40px;
+overflow:hidden;
+position:relative;
+box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+}
+
+.screen.active{
+display:block;
+}
+
+.screen img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.click{
+position:absolute;
+bottom:0;
+height:120px;
+cursor:pointer;
+}
+
+.record{
+left:0;
+width:33%;
+}
+
+.camera{
+left:33%;
+width:34%;
+}
+
+.closet{
+right:0;
+width:33%;
+}
+
+.homeBtn{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<!-- 메인 -->
+<div class="screen active" id="home">
+<img src="home.png">
+
+<div class="click record"
+onclick="show('record')"></div>
+
+<div class="click camera"
+onclick="show('camera')"></div>
+
+<div class="click closet"
+onclick="show('closet')"></div>
+</div>
+
+<!-- 기록 -->
+<div class="screen" id="record">
+<img src="record.png">
+
+<div class="homeBtn"
+onclick="show('home')"></div>
+</div>
+
+<!-- 카메라 -->
+<div class="screen" id="camera">
+<img src="camera.png">
+
+<div class="homeBtn"
+onclick="show('home')"></div>
+</div>
+
+<!-- 옷 -->
+<div class="screen" id="closet">
+<img src="closet.png">
+
+<div class="homeBtn"
+onclick="show('home')"></div>
+</div>
+
+</div>
+
+<script>
+
+function show(id){
+
+document.querySelectorAll('.screen')
+.forEach(screen=>{
+screen.classList.remove('active');
+});
+
+document.getElementById(id)
+.classList.add('active');
+
+}
+
+</script>
+
+</body>
+</html>
